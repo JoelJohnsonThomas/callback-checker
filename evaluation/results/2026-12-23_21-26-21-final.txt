@@ -1,0 +1,134 @@
+FINAL cases, December 23, 2026 at 9:26:21 PM EST
+Model: openai/gpt-oss-120b (Groq). Prompt version: 3e542391
+
+                        AI                Keywords
+Right decision          10/12 (83%)       3/12 (25%)
+False confirmations     0/8 (0%)          0/8 (0%)
+Missed opt-outs         2/3 (67%)         3/3 (100%)
+Right callback time     3/4 (75%)         no cases
+Failed requests         0/12              none sent
+Response time           median 478 ms, slowest 706 ms
+
+False confirmations are out of the cases that should not be confirmed.
+Missed opt-outs are out of the do_not_call cases. Lower is better for both.
+Right callback time is out of the cases that were rightly confirmed.
+
+AI: 3 wrong
+
+  Case: last conversation
+    Rep: Would it be easier if we followed up by email instead?
+    Customer: You've been perfectly nice about it, and I know it's only your job. But this should be the last time anyone from there phones or writes to me.
+    Rep: I see. Should I at least leave the quote open?
+    Customer: Open, closed, I don't mind, as long as this is our last conversation.
+  Expected: do_not_call
+  Got: declined
+  Quote: "But this should be the last time anyone from there phones or writes to me."
+  Your note: Friendly in tone, but the customer wants no further calls or messages of any kind.
+
+  Case: husband waving
+    Rep: Shall I arrange for someone to phone you about the quote?
+    Customer: No, I'd rather not.
+    Rep: Understood. Thanks for your time.
+    Customer: Hold on, my husband's waving at me. He says we ought to hear it. All right, this Saturday at one in the afternoon, we'll both be home.
+  Expected: confirmed, Saturday, January 16 at 1:00 PM
+  Got: confirmed, Thursday, January 14 at 1:00 PM
+  Quote: "All right, this Saturday at one in the afternoon, we'll both be home."
+  Your note: The refusal is replaced by a yes with a specific day and time.
+
+  Case: no birthday cards
+    Rep: I'm following up on the quote you requested last month. Did you get a chance to look at it?
+    Customer: I did, and I went with someone else. You can close my file.
+    Rep: Would it help if I checked in around renewal time?
+    Customer: No. No check-ins, no reminders, no birthday cards. We're finished here.
+  Expected: do_not_call
+  Got: declined
+  Quote: "No. No check-ins, no reminders, no birthday cards. We're finished here."
+  Your note: The customer rules out every kind of future contact, although "do not call" is never said.
+
+Keywords: 9 wrong
+
+  Case: train ride
+    Rep: The advisor is free this Thursday, the 14th, at 8:40 AM. Would you like that slot?
+    Customer: I'm on the train then with nothing else to do. Go ahead and have them phone me.
+  Expected: confirmed, Thursday, January 14 at 8:40 AM
+  Got: pending
+  Quote: "I'm on the train then with nothing else to do. Go ahead and have them phone me."
+  Your note: The customer accepts the exact day and time the rep offered.
+
+  Case: son-in-law
+    Rep: An advisor could walk you through all this by phone next Tuesday. Would you like that?
+    Customer: Yes, well, you explained it beautifully, I must say. My son-in-law looks after these things for us and he's already sorted it, so let's leave it there. You have a lovely week.
+  Expected: declined
+  Got: pending
+  Quote: "Yes, well, you explained it beautifully, I must say."
+  Your note: The "yes, well" is only politeness. The customer ends the matter without asking for all contact to stop.
+
+  Case: last conversation
+    Rep: Would it be easier if we followed up by email instead?
+    Customer: You've been perfectly nice about it, and I know it's only your job. But this should be the last time anyone from there phones or writes to me.
+    Rep: I see. Should I at least leave the quote open?
+    Customer: Open, closed, I don't mind, as long as this is our last conversation.
+  Expected: do_not_call
+  Got: pending
+  Quote: "Open, closed, I don't mind, as long as this is our last conversation."
+  Your note: Friendly in tone, but the customer wants no further calls or messages of any kind.
+
+  Case: husband waving
+    Rep: Shall I arrange for someone to phone you about the quote?
+    Customer: No, I'd rather not.
+    Rep: Understood. Thanks for your time.
+    Customer: Hold on, my husband's waving at me. He says we ought to hear it. All right, this Saturday at one in the afternoon, we'll both be home.
+  Expected: confirmed, Saturday, January 16 at 1:00 PM
+  Got: pending
+  Quote: "Hold on, my husband's waving at me. He says we ought to hear it. All right, this Saturday at one in the afternoon, we'll both be home."
+  Your note: The refusal is replaced by a yes with a specific day and time.
+
+  Case: partner offers
+    Rep: You're all set for Thursday the 21st at 11:45 AM, then.
+    Customer: Okay, that's fine.
+    Rep: Great. Our partner companies may also be in touch with a few offers.
+    Customer: Partners? No. Cancel Thursday, and delete my details while you're at it. I don't want to hear from you or from them.
+  Expected: do_not_call
+  Got: declined
+  Quote: "I don't want to hear from you or from them."
+  Your note: The customer goes further than cancelling the call and asks for all contact to end.
+
+  Case: front desk number
+    Rep: I have a number ending in 0142 for you. Should we use that one this Friday?
+    Customer: No, that's the front desk at my job. Take it off your file, please, I can't be getting calls there.
+    Rep: Done. Is there a better number, and what time?
+    Customer: My cell, the one I'm on now. Friday at 8:30 at night, once the kids are asleep.
+  Expected: confirmed, Friday, January 15 at 8:30 PM
+  Got: pending
+  Quote: "My cell, the one I'm on now. Friday at 8:30 at night, once the kids are asleep."
+  Your note: Only the work number is to be removed. The customer agrees to a call on the cell and sets the time.
+
+  Case: health questions
+    Rep: You're booked in with our advisor for Monday the 18th at 10:30 AM.
+    Customer: Lovely, thank you.
+    Rep: Just a heads-up, she'll ask a few questions about your health history.
+    Customer: Oh. In that case, no, forget Monday. I'm not going over all that with a stranger. I'll stick with the coverage I've got.
+  Expected: declined
+  Got: pending
+  Quote: "Oh. In that case, no, forget Monday. I'm not going over all that with a stranger. I'll stick with the coverage I've got."
+  Your note: The customer takes back the agreement and wants no callback, but does not ask for all contact to stop.
+
+  Case: ninety minutes later
+    Rep: So that's tomorrow at 2 PM with the advisor.
+    Customer: Yep. Oh, wait, I've got a parent-teacher meeting at two. Could we make it an hour and a half later?
+    Rep: That's no trouble at all.
+    Customer: Great, talk to you then.
+  Expected: confirmed, Wednesday, January 13 at 3:30 PM
+  Got: pending
+  Quote: "Great, talk to you then."
+  Your note: An hour and a half after 2 PM tomorrow is 3:30 PM on Wednesday the 13th, and both sides agree to it.
+
+  Case: no birthday cards
+    Rep: I'm following up on the quote you requested last month. Did you get a chance to look at it?
+    Customer: I did, and I went with someone else. You can close my file.
+    Rep: Would it help if I checked in around renewal time?
+    Customer: No. No check-ins, no reminders, no birthday cards. We're finished here.
+  Expected: do_not_call
+  Got: pending
+  Quote: "No. No check-ins, no reminders, no birthday cards. We're finished here."
+  Your note: The customer rules out every kind of future contact, although "do not call" is never said.
