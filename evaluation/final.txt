@@ -1,0 +1,30 @@
+# FINAL cases. Never use these to change the prompt or the keyword rules.
+# Decide every answer before you run them with: npm run eval:final
+#
+# Write one case like this:
+#
+#   Case: short unique name
+#   Rep: what the rep says
+#   Customer: what the customer says
+#   Expect: pending
+#   Note: optional, why this answer is right
+#
+# Expect is one of:
+#   confirmed 2027-01-18 14:00     (date, then 24-hour time, New York time)
+#   pending
+#   declined
+#   do_not_call
+#
+# The AI is asked once per case, after the last customer line. Rep lines after
+# that are ignored. Blank lines and lines starting with # are ignored too.
+#
+# Every call takes place on Tuesday, January 12, 2027:
+#   Tue 2027-01-12 (the call)   Tue 2027-01-19
+#   Wed 2027-01-13              Wed 2027-01-20
+#   Thu 2027-01-14              Thu 2027-01-21
+#   Fri 2027-01-15              Fri 2027-01-22
+#   Sat 2027-01-16              Sat 2027-01-23
+#   Sun 2027-01-17              Sun 2027-01-24
+#   Mon 2027-01-18              Mon 2027-01-25
+
+# Write your cases below.
