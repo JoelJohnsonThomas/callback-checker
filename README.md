@@ -94,4 +94,4 @@ Next.js, TypeScript, Tailwind CSS, PostgreSQL, Zod, and `gpt-oss-120b` on Groq. 
 
 ## How AI tools were used
 
-I set the requirements, the safety rules and the plan. AI tools helped write the code and tests, step by step, and helped draft the evaluation cases. The first set of final cases was replaced before the final run because it had been seen while the prompt was still changing. A separate AI pass answered the new set without seeing the expected answers, and agreed with all 12.
+I directed the project and made the final decisions. AI tools helped with the plan, safety rules, code, tests and evaluation cases. The first set of final cases was replaced before the final run because it had been seen while the prompt was still changing. A separate AI pass answered the new set without seeing the expected answers, and agreed with all 12.
