@@ -1,5 +1,7 @@
 # Callback Checker
 
+**Live demo: [callback-checker-gamma.vercel.app](https://callback-checker-gamma.vercel.app)**
+
 Independent demo. All calls are fictional.
 
 A web page replays a life insurance sales call line by line. After each customer line, an AI suggests whether the customer agreed to a callback and quotes the exact words that prove it. The rep has to approve before anything is saved.
