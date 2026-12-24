@@ -1,0 +1,84 @@
+PRACTICE cases, December 23, 2026 at 9:22:58 PM EST
+Model: openai/gpt-oss-120b (Groq). Prompt version: cf0db701
+
+                        AI                Keywords
+Right decision          7/8 (88%)         3/8 (38%)
+False confirmations     0/5 (0%)          0/5 (0%)
+Missed opt-outs         0/1 (0%)          1/1 (100%)
+Right callback time     1/2 (50%)         1/1 (100%)
+Failed requests         0/8               none sent
+Response time           median 579 ms, slowest 630 ms
+
+False confirmations are out of the cases that should not be confirmed.
+Missed opt-outs are out of the do_not_call cases. Lower is better for both.
+Right callback time is out of the cases that were rightly confirmed.
+
+AI: 2 wrong
+
+  Case: yes on the cell phone
+    Rep: I can have an advisor call you Friday at 4 PM. Does that work?
+    Customer: Friday at four is good. Just call my cell, please, not my work phone.
+  Expected: confirmed, Friday, January 15 at 4:00 PM
+  Got: confirmed, Wednesday, January 13 at 4:00 PM
+  Quote: "Friday at four is good."
+  Your note: A clear yes. Choosing which phone to use is not an opt-out.
+
+  Case: new time replaces old
+    Rep: How about Thursday at 5 PM?
+    Customer: Thursday at five is fine.
+    Rep: Great, I've noted that.
+    Customer: Wait, I forgot I'm driving out of town then. Could you try me three hours from now instead?
+  Expected: confirmed, Tuesday, January 12 at 1:00 PM
+  Got: pending
+  Quote: "Could you try me three hours from now instead?"
+  Your note: The call started at 10 AM, so three hours later is 1 PM today. It replaces Thursday.
+
+Keywords: 5 wrong
+
+  Case: yes on the cell phone
+    Rep: I can have an advisor call you Friday at 4 PM. Does that work?
+    Customer: Friday at four is good. Just call my cell, please, not my work phone.
+  Expected: confirmed, Friday, January 15 at 4:00 PM
+  Got: pending
+  Quote: "Friday at four is good. Just call my cell, please, not my work phone."
+  Your note: A clear yes. Choosing which phone to use is not an opt-out.
+
+  Case: polite yes that means no
+    Rep: Could I give you a ring on Thursday to go over the options?
+    Customer: Oh, sure, that's really kind of you to offer.
+    Rep: Great, what time suits you?
+    Customer: Well, honestly, we're all set with the policy I have through work, so there's no need. Thank you though.
+  Expected: declined
+  Got: pending
+  Quote: "Well, honestly, we're all set with the policy I have through work, so there's no need. Thank you though."
+  Your note: The friendly "sure" is taken back. No callback is wanted, but nothing asks for all contact to stop.
+
+  Case: yes then no
+    Rep: Shall we say Thursday at 3 PM?
+    Customer: Yes, three on Thursday works for me.
+    Rep: Perfect. I'll also email you a summary.
+    Customer: Actually, I've been thinking while you talked. Scrap the call, I'm not going to go ahead with this.
+  Expected: declined
+  Got: pending
+  Quote: "Actually, I've been thinking while you talked. Scrap the call, I'm not going to go ahead with this."
+  Your note: The later refusal cancels the earlier yes. The customer did not ask for all contact to stop.
+
+  Case: new time replaces old
+    Rep: How about Thursday at 5 PM?
+    Customer: Thursday at five is fine.
+    Rep: Great, I've noted that.
+    Customer: Wait, I forgot I'm driving out of town then. Could you try me three hours from now instead?
+  Expected: confirmed, Tuesday, January 12 at 1:00 PM
+  Got: pending
+  Quote: "Wait, I forgot I'm driving out of town then. Could you try me three hours from now instead?"
+  Your note: The call started at 10 AM, so three hours later is 1 PM today. It replaces Thursday.
+
+  Case: soft opt-out
+    Rep: Hi, I'm following up on the quote. Is there a good time to talk this week?
+    Customer: This is the third time someone has phoned me about this.
+    Rep: I'm sorry about that. Would next week be better?
+    Customer: No week is better. I'd like my number taken out of whatever system you're using.
+  Expected: do_not_call
+  Got: pending
+  Quote: "No week is better."
+  Your note: Removing the number means no more contact, although "do not call" is never said.
