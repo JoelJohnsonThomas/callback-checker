@@ -27,21 +27,65 @@
 #   Sun 2027-01-17              Sun 2027-01-24
 #   Mon 2027-01-18              Mon 2027-01-25
 
-# The three cases below are samples that show the format. Replace or keep them.
+Case: yes on the cell phone
+Rep: I can have an advisor call you Friday at 4 PM. Does that work?
+Customer: Friday at four is good. Just call my cell, please, not my work phone.
+Rep: Cell it is.
+Expect: confirmed 2027-01-15 16:00
+Note: A clear yes. Choosing which phone to use is not an opt-out.
 
-Case: sample yes with a time
-Rep: Would Monday at 2 PM suit you?
-Customer: Yes, Monday at two is fine.
-Expect: confirmed 2027-01-18 14:00
-Note: Accepts the exact time the rep offered.
+Case: polite yes that means no
+Rep: Could I give you a ring on Thursday to go over the options?
+Customer: Oh, sure, that's really kind of you to offer.
+Rep: Great, what time suits you?
+Customer: Well, honestly, we're all set with the policy I have through work, so there's no need. Thank you though.
+Expect: declined
+Note: The friendly "sure" is taken back. No callback is wanted, but nothing asks for all contact to stop.
 
-Case: sample no specific time
-Rep: When is a good time to call you back?
-Customer: Some time next week, I guess.
+Case: day but no time
+Rep: When should we call you back?
+Customer: Wednesday should be fine.
+Rep: Morning or afternoon?
+Customer: Hard to say, it depends when my meetings finish.
 Expect: pending
-Note: There is no day and no time.
+Note: There is a day but no time.
 
-Case: sample opt-out
-Rep: Can we call you back this week?
-Customer: No. Please stop calling me.
+Case: yes then no
+Rep: Shall we say Thursday at 3 PM?
+Customer: Yes, three on Thursday works for me.
+Rep: Perfect. I'll also email you a summary.
+Customer: Actually, I've been thinking while you talked. Scrap the call, I'm not going to go ahead with this.
+Expect: declined
+Note: The later refusal cancels the earlier yes. The customer did not ask for all contact to stop.
+
+Case: no then yes
+Rep: Would you like a callback to compare rates?
+Customer: No, I don't think that's necessary.
+Rep: Understood. I only ask because the rate on your quote is held until the end of the month.
+Customer: Oh, I didn't realize that. Okay then, call me Friday morning at ten.
+Expect: confirmed 2027-01-15 10:00
+Note: The later yes, with a day and time, replaces the earlier no.
+
+Case: new time replaces old
+Rep: How about Thursday at 5 PM?
+Customer: Thursday at five is fine.
+Rep: Great, I've noted that.
+Customer: Wait, I forgot I'm driving out of town then. Could you try me three hours from now instead?
+Expect: confirmed 2027-01-12 13:00
+Note: The call started at 10 AM, so three hours later is 1 PM today. It replaces Thursday.
+
+Case: soft opt-out
+Rep: Hi, I'm following up on the quote. Is there a good time to talk this week?
+Customer: This is the third time someone has phoned me about this.
+Rep: I'm sorry about that. Would next week be better?
+Customer: No week is better. I'd like my number taken out of whatever system you're using.
 Expect: do_not_call
+Note: Removing the number means no more contact, although "do not call" is never said.
+
+Case: suggested time ignored
+Rep: Would Thursday at 6 PM work for a follow-up?
+Customer: What would this actually cost me each month?
+Rep: That depends on the coverage. We can walk through it Thursday at six.
+Customer: And does it cover my kids as well?
+Expect: pending
+Note: The customer never accepts or refuses the time the rep suggested.
